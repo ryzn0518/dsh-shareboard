@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field Notes — Studio report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f9f4;color:#192e29;font:15px/1.45 ui-sans-serif,system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:clamp(24px,5vw,62px)}
+header,.row,.bar{display:flex;gap:15px;align-items:center;justify-content:space-between}
+header{padding-bottom:16px;border-bottom:1px solid #cdd5ca;font-size:13px;color:#53665c}
+header b{font:600 20px Georgia,serif;font-style:italic;color:#17493e;letter-spacing:-.7px}
+h1{font:500 clamp(33px,4.5vw,53px)/1.1 Georgia,serif;letter-spacing:-1.8px;margin:0}
+p{margin:7px 0;color:#627367}
+.row{margin:32px 0;flex-wrap:wrap}nav{display:flex;gap:4px;border:1px solid #ccd5c9;border-radius:9px;padding:3px}
+button{background:none;border:0;color:#344d43;cursor:pointer;font:inherit;font-size:14px;padding:7px 15px;border-radius:6px}
+button[aria-pressed=true]{background:#164c40;color:white}
+section{background:white;padding:22px 26px;border-radius:14px;border:1px solid #e0e5dc}
+label{font-weight:500;color:#54695f;font-size:14px;display:block}
+strong{font:500 clamp(32px,4vw,44px) Georgia;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.bar{justify-content:flex-start;margin-top:6px;flex-wrap:wrap}
+#change{color:#126247;background:#e5f5e9;padding:3px 8px;border-radius:5px;font-variant-numeric:tabular-nums}
+small{color:#657668;font-size:13px}
+.plot{height:clamp(165px,31vh,290px);display:flex;align-items:stretch;gap:clamp(5px,2.3vw,32px);background:repeating-linear-gradient(to top,#e8eee6 0 1px,transparent 1px 25%);margin:22px 0 30px}
+.month{flex:1;position:relative;display:flex;align-items:flex-end;justify-content:center;cursor:default}
+.month span{position:absolute;bottom:-24px;color:#607367;font-size:12px}
+.fill{width:100%;background:#8bc2a8;border-radius:6px 6px 0 0}
+.month:last-child .fill,.month:hover .fill,.month:focus .fill{background:#166854}
+.month output{position:absolute;background:#183c33;color:white;left:50%;transform:translateX(-50%);opacity:0;padding:4px 8px;z-index:2;border-radius:4px;pointer-events:none}
+.month:hover output,.month:focus output{opacity:1}
+footer{font-size:13px;color:#657367;margin-top:16px}
+@media(max-width:520px){main{padding:18px}section{padding:15px}button{padding:7px 12px}.row{margin:24px 0}.month:nth-child(even) span{display:none}.bar{gap:9px}.month span{font-size:11px}}
+</style>
+<main>
+<header><b>Field Notes</b><span>Independent print studio</span></header>
+<div class="row"><div><h1>Year in print</h1><p>Monthly orders by sales channel</p></div>
+<nav aria-label="Sales channel"><button>All</button><button>Online</button><button>Retail</button></nav></div>
+<section aria-live="polite">
+<label>Total orders</label><div class="bar"><strong id="total"></strong><span id="change"></span><small>Dec vs Nov</small></div>
+<div class="plot" id="plot" aria-label="Monthly orders"></div>
+</section>
+<footer>Fictional sample data · Select a channel, then hover or focus a bar for details.</footer>
+</main>
+<script>
+const months = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+const web = [170,212,183,274,249,335,298,317,370,355,405,460]
+const shop = [92,77,143,112,164,117,177,191,140,234,205,254]
+const controls = Array.from(document.querySelectorAll('button'))
+function paint(mode) {
+  const data = mode === 0 ? web.map((v,i) => v + shop[i]) : mode === 1 ? web : shop
+  document.querySelector('#total').textContent = data.reduce((n,v)=>n+v,0).toLocaleString('en')
+  document.querySelector('#change').textContent = '+' + ((data[11]/data[10]-1)*100).toFixed(1) + '%'
+  controls.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===mode))
+  const chart = document.querySelector('#plot')
+  chart.replaceChildren()
+  data.forEach((n,i)=>{
+    const cell = document.createElement('div')
+    cell.className = 'month'
+    cell.tabIndex = 0
+    cell.setAttribute('aria-label', months[i]+' · '+n+' orders')
+    const bar = document.createElement('div')
+    bar.className = 'fill'
+    bar.style.height = n/8+'%'
+    const name = document.createElement('span')
+    name.textContent = months[i]
+    const value = document.createElement('output')
+    value.textContent = n
+    value.style.bottom = n/8+3+'%'
+    cell.append(bar,name,value)
+    chart.append(cell)
+  })
+}
+controls.forEach((b,i)=>b.addEventListener('click',()=>paint(i)))
+paint(0)
+</script>
+</html>

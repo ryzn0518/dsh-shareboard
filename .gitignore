@@ -1,0 +1,11 @@
+node_modules/
+*.sqlite*
+*.db*
+*.tgz
+.env
+.env.*
+.DS_Store
+coverage/
+test-results/
+playwright-report/
+.shareboard/

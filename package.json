@@ -1,0 +1,73 @@
+{
+  "name": "dsh-shareboard",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "DeepSeek Harness plugin for turning HTML drafts into versioned, interactive dashboards with invite-only sharing.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ryzn0518/dsh-shareboard.git"
+  },
+  "homepage": "https://github.com/ryzn0518/dsh-shareboard#readme",
+  "bugs": {
+    "url": "https://github.com/ryzn0518/dsh-shareboard/issues"
+  },
+  "type": "module",
+  "main": "./src/plugin.js",
+  "exports": {
+    ".": "./src/plugin.js",
+    "./package.json": "./package.json"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh-plugin",
+    "dashboard",
+    "self-hosted",
+    "html",
+    "sharing"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "0.3.0-rc.2 || 0.4.0-rc.1"
+  },
+  "bin": {
+    "dsh-shareboard": "src/cli.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "src/*.js",
+    "web/app.js",
+    "web/index.html",
+    "web/style.css",
+    "examples/studio.html",
+    "docs/hosting.md",
+    "docs/reader.png",
+    "docs/workspace.png",
+    "docs/workspace-zh.png",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:browser": "node test/browser.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.2 || 0.4.0-rc.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-tools": {
+      "optional": true
+    }
+  }
+}
