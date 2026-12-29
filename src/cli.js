@@ -5,9 +5,13 @@ import { buildServer } from './server.js'
 
 function run(command) {
   if (!['serve', 'login'].includes(command)) {
-    console.log(
-      'Usage: dsh plugin --profile web exec dsh-shareboard [serve | login]\n\nserve   Listen on 127.0.0.1:4178 by default\nlogin   Print a one-time publisher sign-in URL',
-    )
+    console.log(`Usage: dsh-shareboard [serve | login]
+
+serve   Run the viewer on loopback (default port 4178)
+login   Print a one-time publisher sign-in URL
+
+Start the viewer directly, outside the DSH plugin manager.
+"\${DSH_HOME:-$HOME/.dsh}/profiles/web/node_modules/.bin/dsh-shareboard" serve`)
     if (!['help', '-h', '--help'].includes(command)) process.exitCode = 1
     return
   }

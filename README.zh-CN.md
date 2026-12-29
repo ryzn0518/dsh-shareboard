@@ -1,6 +1,6 @@
 # Shareboard · DeepSeek Harness 网页分享插件
 
-[English](README.md) · [下载插件](https://github.com/ryzn0518/dsh-shareboard/releases/tag/v0.1.0) · [MIT 许可证](LICENSE)
+[English](README.md) · [下载插件](https://github.com/ryzn0518/dsh-shareboard/releases/tag/v0.1.1) · [MIT 许可证](LICENSE)
 
 **让同事打开同一个链接，自己筛选和查看你做的看板。** 在 DeepSeek Harness（DSH）里说出需求，或导入手头的 HTML 文件，预览后再发布。下次改图表、换数据，先存为草稿。你确认发布新版后，同事再打开原链接就能看到更新。
 
@@ -11,9 +11,11 @@
 已在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web `0.3.0-rc.2` 和 `0.4.0-rc.1` 上验证，测试使用 Node.js 24.22.3。请用同一个受信任的系统账号执行下面的命令。
 
 ```sh
-dsh plugin --profile web add https://github.com/ryzn0518/dsh-shareboard/releases/download/v0.1.0/dsh-shareboard-0.1.0.tgz
-dsh plugin --profile web exec dsh-shareboard serve
+dsh plugin --profile web add https://github.com/ryzn0518/dsh-shareboard/releases/download/v0.1.1/dsh-shareboard-0.1.1.tgz
+"${DSH_HOME:-$HOME/.dsh}/profiles/web/node_modules/.bin/dsh-shareboard" serve
 ```
+
+以上命令适用于 macOS 和 Linux。请直接运行安装目录中的网页命令，避免通过 `dsh plugin exec` 长期占用插件管理锁。
 
 1. 保持终端打开，访问其中的发布者登录地址，点「继续登录」。如果只看到服务地址，在另一个私有终端执行 `dsh plugin --profile web exec dsh-shareboard login`。**发布者登录链接仅供本人使用。**
 2. 另开终端运行 `dsh web`。如果 DSH Web 已经启动，请重启以加载插件。

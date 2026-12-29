@@ -1,6 +1,6 @@
 # Shareboard for DeepSeek Harness
 
-[简体中文](README.zh-CN.md) · [Download the plugin](https://github.com/ryzn0518/dsh-shareboard/releases/tag/v0.1.0) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · [Download the plugin](https://github.com/ryzn0518/dsh-shareboard/releases/tag/v0.1.1) · [MIT](LICENSE)
 
 **Turn a chat or an HTML file into an interactive dashboard that your team can bookmark.** Shareboard is a DeepSeek Harness (DSH) plugin. Ask DSH to draft a report, check the numbers and publish a version for invited readers. Keep editing in any chat. Until you publish again, the same link still shows the last reviewed version.
 
@@ -11,11 +11,11 @@
 Use [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) Web `0.3.0-rc.2` or `0.4.0-rc.1`. Both versions were tested with Node.js 24.22.3. Run the following commands under one trusted operating system account.
 
 ```sh
-dsh plugin --profile web add https://github.com/ryzn0518/dsh-shareboard/releases/download/v0.1.0/dsh-shareboard-0.1.0.tgz
-dsh plugin --profile web exec dsh-shareboard serve
+dsh plugin --profile web add https://github.com/ryzn0518/dsh-shareboard/releases/download/v0.1.1/dsh-shareboard-0.1.1.tgz
+"${DSH_HOME:-$HOME/.dsh}/profiles/web/node_modules/.bin/dsh-shareboard" serve
 ```
 
-Keep that terminal open. Open the private publisher URL printed there and select **Continue**. If the terminal only prints a service address, run `dsh plugin --profile web exec dsh-shareboard login` in a second private terminal. This URL signs you in as the publisher. Keep it to yourself.
+Run the installed viewer directly as shown above (macOS or Linux). A long-running `dsh plugin exec` command can hold the profile lock. Keep that terminal open. Open the private publisher URL printed there and select **Continue**. If the terminal only prints a service address, run `dsh plugin --profile web exec dsh-shareboard login` in a second private terminal. This URL signs you in as the publisher. Keep it to yourself.
 
 Start or restart DSH Web in a separate terminal with `dsh web`. The plugin includes its own viewer, binds to `127.0.0.1:4178` by default and needs no separate application or account. You can close DSH Web while the viewer keeps serving published pages.
 

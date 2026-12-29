@@ -1,6 +1,6 @@
 {
   "name": "dsh-shareboard",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "DeepSeek Harness plugin for turning HTML drafts into versioned, interactive dashboards with invite-only sharing.",
   "repository": {
